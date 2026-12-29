@@ -544,20 +544,19 @@
           <label class="block text-[11px] font-bold text-brand-900 uppercase tracking-wider">Hızlı Ürün Şablonu (İsteğe Bağlı)</label>
           <select id="item-preset" onchange="applyProductPreset(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-sm font-medium outline-none focus:border-brand-600">
             <option value="">— Serbest giriş / Otomatik konum süresi —</option>
-            <option value="tavuk">Tavuk (Baz: Buzdolabı)</option>
             <option value="kofte">Köfte (Baz: Dondurucu -18°C)</option>
             <option value="kiyma">Kıyma (Baz: Dondurucu -18°C)</option>
+            <option value="antrikot">Çiğ Et / Antrikot</option>
+            <option value="tavuk">Tavuk (Baz: Buzdolabı)</option>
             <option value="sosis">Sosis — Ev Yapımı (Baz: Dondurucu -18°C)</option>
-            <option value="kahve">Kahve (Baz: Kiler)</option>
-            <option value="kuru_sucuk">Kurutulmuş Sucuk</option>
-            <option value="kuru_domates">Kurutulmuş Domates / Biber</option>
-            <option value="kuru_meyve">Kuru Meyve / Mantar</option>
-            <option value="tarhana">Tarhana</option>
-            <option value="makarna">Makarna</option>
             <option value="yogurt">Yoğurt (Baz: Buzdolabı)</option>
             <option value="peynir">Peynir / Kahvaltılık</option>
-            <option value="antrikot">Çiğ Et / Antrikot</option>
+            <option value="kahve">Kahve (Baz: Kiler)</option>
+            <option value="tarhana">Tarhana</option>
+            <option value="makarna">Makarna</option>
             <option value="bakliyat">Kuru Bakliyat</option>
+            <option value="kuru_meyve">Kuru Meyve / Mantar</option>
+            <option value="kuru_sucuk">Kurutulmuş Sucuk</option>
             <option value="reuteri">L. reuteri Yoğurt</option>
             <option value="starter">Ekşi Maya Starter</option>
           </select>
@@ -677,8 +676,7 @@
       kiyma: { name: 'Kıyma', defaultCategory: 'Derin Dondurucu (-18°C)', weight: '500 g', storageDays: { 'Buzdolabı': 2, 'Derin Dondurucu (-18°C)': 90, 'Kiler': 1, 'Kavanoz & Starter': 2 }, vacuumFactor: 2.2, notes: 'Kıyma — -18°C dondurucuda saklama; buzdolabında kısa tüketim' },
       sosis: { name: 'Ev Yapımı Sosis', defaultCategory: 'Derin Dondurucu (-18°C)', weight: '500 g', storageDays: { 'Buzdolabı': 4, 'Derin Dondurucu (-18°C)': 120, 'Kiler': 1, 'Kavanoz & Starter': 4 }, vacuumFactor: 2.0, notes: 'Ev yapımı sosis — -18°C dondurucuda saklama' },
       kahve: { name: 'Kahve', defaultCategory: 'Kiler', weight: '250 g', storageDays: { 'Buzdolabı': 30, 'Derin Dondurucu (-18°C)': 180, 'Kiler': 30, 'Kavanoz & Starter': 30 }, vacuumFactor: 5.0, notes: 'Çekirdek/öğütülmüş — ışık, nem ve kokudan uzak' },
-      kuru_sucuk: { name: 'Kurutulmuş Sucuk', defaultCategory: 'Kiler', weight: '400 g', storageDays: { 'Buzdolabı': 45, 'Derin Dondurucu (-18°C)': 180, 'Kiler': 30, 'Kavanoz & Starter': 30 }, vacuumFactor: 3.0, notes: 'Kuru/serin ortamda askı veya vakumlu kap' },
-      kuru_domates: { name: 'Kurutulmuş Domates', defaultCategory: 'Kiler', weight: '250 g', storageDays: { 'Buzdolabı': 90, 'Derin Dondurucu (-18°C)': 240, 'Kiler': 90, 'Kavanoz & Starter': 90 }, vacuumFactor: 2.7, notes: 'Nemden uzak saklama' },
+      kuru_sucuk: { name: 'Kurutulmuş Sucuk', defaultCategory: 'Kiler', weight: '400 g', storageDays: { 'Buzdolabı': 45, 'Derin Dondurucu (-18°C)': 180, 'Kiler': 30, 'Kavanoz & Starter': 30 }, vacuumFactor: 3.0, notes: 'Kuru/serin ortamda askı veya vakumlu kap' },      
       kuru_meyve: { name: 'Kuru Meyve / Mantar', defaultCategory: 'Kiler', weight: '300 g', storageDays: { 'Buzdolabı': 120, 'Derin Dondurucu (-18°C)': 270, 'Kiler': 120, 'Kavanoz & Starter': 120 }, vacuumFactor: 2.2, notes: 'Karanlık ve kuru raf' },
       tarhana: { name: 'Tarhana', defaultCategory: 'Kiler', weight: '500 g', storageDays: { 'Buzdolabı': 240, 'Derin Dondurucu (-18°C)': 365, 'Kiler': 240, 'Kavanoz & Starter': 240 }, vacuumFactor: 1.5, notes: 'Kuru tarhana — nem ve güneşten uzak' },
       makarna: { name: 'Makarna', defaultCategory: 'Kiler', weight: '500 g', storageDays: { 'Buzdolabı': 180, 'Derin Dondurucu (-18°C)': 365, 'Kiler': 180, 'Kavanoz & Starter': 180 }, vacuumFactor: 1.6, notes: 'Tam kurutulmuş ev yapımı makarna' },
