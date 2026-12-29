@@ -51,7 +51,6 @@
       overflow-x: hidden;
     }
 
-    /* Hide scrollbar for horizontal pill lists */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -87,13 +86,8 @@
       background: #ffffff;
     }
 
-    .tanex-label.show-guides {
-      outline: 0.25mm dashed #94a3b8;
-    }
-
-    .tanex-label.is-empty {
-      background: transparent;
-    }
+    .tanex-label.show-guides { outline: 0.25mm dashed #94a3b8; }
+    .tanex-label.is-empty { background: transparent; }
 
     .tanex-qr-box {
       width: 16.5mm;
@@ -133,7 +127,6 @@
       letter-spacing: 0.03em;
     }
 
-    /* Preview scaling on small screens */
     .sheet-preview-wrapper {
       overflow: auto;
       background: #e2e8f0;
@@ -157,7 +150,6 @@
       }
     }
 
-    /* PRINT STYLES — ONLY THE A4 TANEX 65-LABEL SHEET PRINTS */
     @page {
       size: A4 portrait;
       margin: 0mm;
@@ -172,9 +164,7 @@
         background: #ffffff !important;
         overflow: hidden !important;
       }
-      .no-print {
-        display: none !important;
-      }
+      .no-print { display: none !important; }
       #print-area,
       .sheet-preview-wrapper {
         display: block !important;
@@ -211,7 +201,6 @@
         <p class="text-sm text-slate-500 mt-1">Zwilling Fresh & Save ve Tanex 65'li QR Etiketler için çoklu cihaz mutfak takip sistemi.</p>
       </div>
 
-      <!-- Auth Tabs -->
       <div class="flex bg-slate-100 p-1 rounded-2xl mb-5">
         <button id="auth-tab-login" type="button" onclick="setAuthMode('login')" class="flex-1 py-2.5 text-sm font-semibold rounded-xl bg-white text-slate-900 shadow-sm transition">
           Giriş Yap
@@ -278,9 +267,8 @@
     <!-- MAIN CONTENT AREA -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-4 pb-24 sm:pb-12">
 
-      <!-- ================= VIEW: INVENTORY ================= -->
+      <!-- VIEW: INVENTORY -->
       <section id="view-inventory" class="no-print space-y-4">
-        <!-- Quick Summary Stats -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-sm">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Toplam Dolu</div>
@@ -300,7 +288,6 @@
           </div>
         </div>
 
-        <!-- Search & Sort -->
         <div class="flex flex-col sm:flex-row gap-2.5">
           <div class="relative flex-1">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
@@ -313,7 +300,6 @@
           </select>
         </div>
 
-        <!-- Category Filter Pills -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-pills">
           <button type="button" data-cat="Tümü" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-brand-700 text-white shadow-sm transition">Tümü</button>
           <button type="button" data-cat="Buzdolabı" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition"><i class="fa-solid fa-temperature-low mr-1 text-sky-500"></i>Buzdolabı</button>
@@ -322,10 +308,8 @@
           <button type="button" data-cat="Kavanoz & Starter" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition"><i class="fa-solid fa-flask mr-1 text-emerald-600"></i>Kavanoz & Starter</button>
         </div>
 
-        <!-- Items Grid -->
         <div id="items-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
-        <!-- Empty State -->
         <div id="empty-state" class="hidden bg-white rounded-3xl border border-dashed border-slate-300 p-10 text-center">
           <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mx-auto mb-3">
             <i class="fa-solid fa-box-open"></i>
@@ -343,7 +327,7 @@
         </div>
       </section>
 
-      <!-- ================= VIEW: QR SCANNER ================= -->
+      <!-- VIEW: QR SCANNER -->
       <section id="view-scanner" class="no-print hidden max-w-lg mx-auto space-y-4">
         <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-3">
@@ -365,7 +349,6 @@
             </div>
           </div>
 
-          <!-- Manual Fallback -->
           <div class="mt-4 pt-4 border-t border-slate-100">
             <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Veya QR Kodunu Elle Girin</label>
             <div class="flex gap-2">
@@ -378,9 +361,8 @@
         </div>
       </section>
 
-      <!-- ================= VIEW: TANEX 65-LABEL A4 PRINTER ================= -->
+      <!-- VIEW: TANEX 65-LABEL A4 PRINTER -->
       <section id="view-labels" class="hidden space-y-4">
-        <!-- Controls (Hidden when printing) -->
         <div class="no-print bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -437,20 +419,19 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 bg-amber-50/70 border border-amber-200/70 rounded-xl px-3.5 py-2.5">
-            <span><i class="fa-solid fa-lightbulb text-amber-600 mr-1"></i>Yazdırırken <strong>Ölçek: %100 (Gerçek Boyut)</strong> ve <strong>Kenar Boşluğu: Yok</strong> seçin. Önce düz A4 kağıtta test baskısı almanızı öneririz.</span>
+            <span><i class="fa-solid fa-lightbulb text-amber-600 mr-1"></i>Yazdırırken <strong>Ölçek: %100 (Gerçek Boyut)</strong> ve <strong>Kenar Boşluğu: Yok</strong> seçin.</span>
             <button type="button" onclick="renderTanexSheet()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold hover:bg-slate-800">
               Önizlemeyi Güncelle
             </button>
           </div>
         </div>
 
-        <!-- PRINTABLE A4 SHEET -->
         <div id="print-area" class="sheet-preview-wrapper shadow-inner">
           <div id="tanex-sheet" class="a4-sheet preview-scaled shadow-xl"></div>
         </div>
       </section>
 
-      <!-- ================= VIEW: SETTINGS & BACKUP ================= -->
+      <!-- VIEW: SETTINGS & BACKUP -->
       <section id="view-settings" class="no-print hidden max-w-2xl mx-auto space-y-4">
         <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-4">
           <h2 class="text-lg font-extrabold text-slate-900">Ayarlar, Hane & Yedekleme</h2>
@@ -509,7 +490,6 @@
       </div>
     </nav>
 
-    <!-- FLOATING ADD BUTTON (MOBILE) -->
     <button type="button" onclick="openAddModal()" class="no-print sm:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-2xl bg-brand-700 text-white shadow-xl shadow-brand-900/25 flex items-center justify-center text-2xl active:scale-95 transition">
       <i class="fa-solid fa-plus"></i>
     </button>
@@ -518,7 +498,7 @@
   <!-- ADD / EDIT ITEM MODAL -->
   <div id="item-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="sticky top-0 bg-white px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div class="sticky top-0 bg-white px-5 py-4 border-b border-slate-100 flex items-center justify-between z-10">
         <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">Yeni Ürün Ekle</h3>
         <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
@@ -528,9 +508,39 @@
       <form id="item-form" class="p-5 space-y-4">
         <input id="item-id" type="hidden" />
 
+        <!-- Optional Preset & Vacuum Toggle -->
+        <div class="bg-teal-50/70 border border-teal-100 rounded-2xl p-3 space-y-2.5">
+          <label class="block text-[11px] font-bold text-brand-900 uppercase tracking-wider">Hızlı Ürün Şablonu (İsteğe Bağlı)</label>
+          <select id="item-preset" onchange="applyProductPreset(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-sm font-medium outline-none focus:border-brand-600">
+            <option value="">— Serbest giriş / Otomatik konum süresi —</option>
+            <option value="tavuk">Tavuk (Baz: Buzdolabı)</option>
+            <option value="kofte">Köfte (Baz: Dondurucu -18°C)</option>
+            <option value="kahve">Kahve (Baz: Kiler)</option>
+            <option value="kuru_sucuk">Kurutulmuş Sucuk</option>
+            <option value="kuru_domates">Kurutulmuş Domates / Biber</option>
+            <option value="kuru_meyve">Kuru Meyve / Mantar</option>
+            <option value="eriste_tarhana">Erişte / Kuru Tarhana</option>
+            <option value="peynir">Peynir / Kahvaltılık</option>
+            <option value="antrikot">Çiğ Et / Antrikot</option>
+            <option value="bakliyat">Kuru Bakliyat</option>
+            <option value="reuteri">L. reuteri Yoğurt</option>
+            <option value="starter">Ekşi Maya Starter</option>
+          </select>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" id="vac-btn-no" onclick="setVacuumState('Vakumsuz')" class="py-2 rounded-xl text-xs font-bold bg-slate-800 text-white shadow-sm transition">
+              <i class="fa-regular fa-circle mr-1"></i> Vakumsuz (Varsayılan)
+            </button>
+            <button type="button" id="vac-btn-yes" onclick="setVacuumState('Vakumlu')" class="py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">
+              <i class="fa-solid fa-shield-halved mr-1"></i> Vakumlu (+Süre)
+            </button>
+          </div>
+          <input id="item-vacuum" type="hidden" value="Vakumsuz" />
+        </div>
+
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Ürün Adı *</label>
-          <input id="item-name" type="text" required placeholder="Örn: Kuru Fasulye, Ekşi Maya Starter" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 outline-none text-sm" />
+          <input id="item-name" type="text" required placeholder="Örn: Kuru Fasulye, Tavuk, Kahve" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 outline-none text-sm" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -551,7 +561,7 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Vakum / Paket Tarihi</label>
+            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Paket Tarihi</label>
             <input id="item-packed" type="date" required class="w-full px-3 py-3 rounded-xl border border-slate-200 focus:border-brand-600 outline-none text-sm" />
           </div>
           <div>
@@ -560,7 +570,6 @@
           </div>
         </div>
 
-        <!-- Quick Expiry Presets -->
         <div class="flex flex-wrap gap-1.5">
           <button type="button" onclick="applyExpiryPreset(3)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-brand-800 text-xs font-semibold transition">+3 gün</button>
           <button type="button" onclick="applyExpiryPreset(7)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-brand-800 text-xs font-semibold transition">+7 gün</button>
@@ -577,7 +586,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Notlar (Vakum / Fermantasyon / Parti)</label>
-          <textarea id="item-notes" rows="2" placeholder="Örn: 12 saat ıslatıldı, %100 hidrasyon starter..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-600 outline-none text-sm"></textarea>
+          <textarea id="item-notes" rows="2" placeholder="Örn: 12 saat ıslatıldı, çekirdek/öğütülmüş..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-600 outline-none text-sm"></textarea>
         </div>
 
         <div class="flex gap-2 pt-2">
@@ -622,6 +631,113 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    // Base days are for "Vakumsuz"; selecting "Vakumlu" extends by vacuumFactor.
+    const PRODUCT_PRESETS = {
+      tavuk: {
+        name: 'Tavuk',
+        defaultCategory: 'Buzdolabı',
+        weight: '500 g',
+        storageDays: { 'Buzdolabı': 2, 'Derin Dondurucu (-18°C)': 90, 'Kiler': 1, 'Kavanoz & Starter': 2 },
+        vacuumFactor: 2.5,
+        notes: 'Çiğ tavuk — buzdolabında kısa süre, -18°C dondurucuda uzun saklama'
+      },
+      kofte: {
+        name: 'Köfte',
+        defaultCategory: 'Derin Dondurucu (-18°C)',
+        weight: '500 g',
+        storageDays: { 'Buzdolabı': 2, 'Derin Dondurucu (-18°C)': 90, 'Kiler': 1, 'Kavanoz & Starter': 2 },
+        vacuumFactor: 2.0,
+        notes: 'Porsiyonluk köfte — çözündürünce tekrar dondurmayın'
+      },
+      kahve: {
+        name: 'Kahve',
+        defaultCategory: 'Kiler',
+        weight: '250 g',
+        storageDays: { 'Buzdolabı': 30, 'Derin Dondurucu (-18°C)': 180, 'Kiler': 30, 'Kavanoz & Starter': 30 },
+        vacuumFactor: 5.0,
+        notes: 'Çekirdek/öğütülmüş — ışık, nem ve kokudan uzak'
+      },
+      kuru_sucuk: {
+        name: 'Kurutulmuş Sucuk',
+        defaultCategory: 'Kiler',
+        weight: '400 g',
+        storageDays: { 'Buzdolabı': 45, 'Derin Dondurucu (-18°C)': 180, 'Kiler': 30, 'Kavanoz & Starter': 30 },
+        vacuumFactor: 3.0,
+        notes: 'Kuru/serin ortamda askı veya vakumlu kap'
+      },
+      kuru_domates: {
+        name: 'Kurutulmuş Domates',
+        defaultCategory: 'Kiler',
+        weight: '250 g',
+        storageDays: { 'Buzdolabı': 90, 'Derin Dondurucu (-18°C)': 240, 'Kiler': 90, 'Kavanoz & Starter': 90 },
+        vacuumFactor: 2.7,
+        notes: 'Nemden uzak saklama'
+      },
+      kuru_meyve: {
+        name: 'Kuru Meyve / Mantar',
+        defaultCategory: 'Kiler',
+        weight: '300 g',
+        storageDays: { 'Buzdolabı': 120, 'Derin Dondurucu (-18°C)': 270, 'Kiler': 120, 'Kavanoz & Starter': 120 },
+        vacuumFactor: 2.2,
+        notes: 'Karanlık ve kuru raf'
+      },
+      eriste_tarhana: {
+        name: 'Erişte / Tarhana',
+        defaultCategory: 'Kiler',
+        weight: '500 g',
+        storageDays: { 'Buzdolabı': 180, 'Derin Dondurucu (-18°C)': 365, 'Kiler': 180, 'Kavanoz & Starter': 180 },
+        vacuumFactor: 1.8,
+        notes: 'Tam kurutulmuş parti'
+      },
+      peynir: {
+        name: 'Peynir',
+        defaultCategory: 'Buzdolabı',
+        weight: '400 g',
+        storageDays: { 'Buzdolabı': 7, 'Derin Dondurucu (-18°C)': 120, 'Kiler': 3, 'Kavanoz & Starter': 7 },
+        vacuumFactor: 2.5,
+        notes: 'Kahvaltılık peynir'
+      },
+      antrikot: {
+        name: 'Antrikot',
+        defaultCategory: 'Derin Dondurucu (-18°C)',
+        weight: '600 g',
+        storageDays: { 'Buzdolabı': 3, 'Derin Dondurucu (-18°C)': 120, 'Kiler': 1, 'Kavanoz & Starter': 3 },
+        vacuumFactor: 2.2,
+        notes: '-18°C saklama'
+      },
+      bakliyat: {
+        name: 'Kuru Bakliyat',
+        defaultCategory: 'Kiler',
+        weight: '1000 g',
+        storageDays: { 'Buzdolabı': 240, 'Derin Dondurucu (-18°C)': 365, 'Kiler': 240, 'Kavanoz & Starter': 240 },
+        vacuumFactor: 1.5,
+        notes: 'Kuru kiler'
+      },
+      reuteri: {
+        name: 'L. reuteri Yoğurt',
+        defaultCategory: 'Kavanoz & Starter',
+        weight: '330 cc',
+        storageDays: { 'Buzdolabı': 7, 'Derin Dondurucu (-18°C)': 45, 'Kiler': 2, 'Kavanoz & Starter': 7 },
+        vacuumFactor: 1.4,
+        notes: '37°C kültür sonrası cam kavanoz'
+      },
+      starter: {
+        name: 'Ekşi Maya Starter',
+        defaultCategory: 'Kavanoz & Starter',
+        weight: '20 g',
+        storageDays: { 'Buzdolabı': 14, 'Derin Dondurucu (-18°C)': 120, 'Kiler': 3, 'Kavanoz & Starter': 14 },
+        vacuumFactor: 1.5,
+        notes: 'Besleme sonrası starter kavanozu'
+      }
+    };
+
+    const CATEGORY_STORAGE_DAYS = {
+      'Buzdolabı':                { Vakumsuz: 5,   vacuumFactor: 2.8 },
+      'Derin Dondurucu (-18°C)': { Vakumsuz: 120, vacuumFactor: 2.0 },
+      'Kiler':                    { Vakumsuz: 60,  vacuumFactor: 3.0 },
+      'Kavanoz & Starter':        { Vakumsuz: 7,   vacuumFactor: 1.8 }
+    };
+
     let currentUser = null;
     let unsubscribeItems = null;
     let items = [];
@@ -629,6 +745,7 @@
     let authMode = 'login';
     let html5QrCode = null;
     let isScanning = false;
+    let manualExpiryEdited = false;
 
     const itemsCol = (uid) => collection(db, 'users', uid, 'items');
 
@@ -734,12 +851,8 @@
         const active = btn.dataset.nav === view;
         btn.className = `nav-btn flex flex-col items-center justify-center gap-1 text-[11px] ${active ? 'text-brand-700 font-bold' : 'text-slate-500 font-medium'}`;
       });
-      if (view !== 'scanner' && isScanning) {
-        stopScanner();
-      }
-      if (view === 'labels') {
-        renderTanexSheet();
-      }
+      if (view !== 'scanner' && isScanning) stopScanner();
+      if (view === 'labels') renderTanexSheet();
     };
 
     function todayStr() {
@@ -781,7 +894,8 @@
         const matchSearch = !search ||
           (item.name || '').toLowerCase().includes(search) ||
           (item.qrCode || '').toLowerCase().includes(search) ||
-          (item.notes || '').toLowerCase().includes(search);
+          (item.notes || '').toLowerCase().includes(search) ||
+          (item.vacuum || '').toLowerCase().includes(search);
         return matchCat && matchSearch;
       });
 
@@ -816,6 +930,11 @@
           badgeText = `${diff} gün kaldı`;
         }
 
+        const vac = item.vacuum || 'Vakumsuz';
+        const vacBadge = vac === 'Vakumlu'
+          ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-teal-50 text-brand-800 border border-teal-200"><i class="fa-solid fa-shield-halved mr-1"></i>Vakumlu</span>'
+          : '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">Vakumsuz</span>';
+
         return `
           <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
             <div>
@@ -827,6 +946,7 @@
                   </div>
                   <div class="flex items-center gap-2 mt-1 text-xs text-slate-500 flex-wrap">
                     <span class="font-medium">${escapeHtml(item.category || '')}</span>
+                    ${vacBadge}
                     ${item.qrCode ? `<span class="font-mono font-bold text-brand-700 bg-teal-50 px-2 py-0.5 rounded-md"><i class="fa-solid fa-qrcode mr-1"></i>${escapeHtml(item.qrCode)}</span>` : ''}
                   </div>
                 </div>
@@ -879,17 +999,81 @@
     document.getElementById('search-input').addEventListener('input', renderInventory);
     document.getElementById('sort-select').addEventListener('change', renderInventory);
 
+    // Preset, Vacuum & Auto Expiry Logic
+    function computeAutoDays() {
+      const presetKey = document.getElementById('item-preset').value;
+      const preset = PRODUCT_PRESETS[presetKey];
+      const category = document.getElementById('item-category').value;
+      const vacuum = document.getElementById('item-vacuum').value || 'Vakumsuz';
+
+      const catRule = CATEGORY_STORAGE_DAYS[category] || { Vakumsuz: 5, vacuumFactor: 2.0 };
+      const baseDays = preset
+        ? (preset.storageDays[category] ?? catRule.Vakumsuz)
+        : catRule.Vakumsuz;
+
+      if (vacuum === 'Vakumlu') {
+        const factor = (preset && preset.vacuumFactor) || catRule.vacuumFactor || 2.0;
+        return Math.max(1, Math.round(baseDays * factor));
+      }
+      return Math.max(1, baseDays);
+    }
+
+    function recalcExpiryFromSelection(force = false) {
+      if (manualExpiryEdited && !force) return;
+      window.applyExpiryPreset(computeAutoDays());
+    }
+
+    window.setVacuumState = (state, recalc = true) => {
+      document.getElementById('item-vacuum').value = state;
+      const yesBtn = document.getElementById('vac-btn-yes');
+      const noBtn = document.getElementById('vac-btn-no');
+      const isVac = state === 'Vakumlu';
+
+      yesBtn.className = `py-2 rounded-xl text-xs font-bold transition ${isVac ? 'bg-brand-700 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200'}`;
+      noBtn.className = `py-2 rounded-xl text-xs font-bold transition ${!isVac ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200'}`;
+
+      if (recalc) {
+        manualExpiryEdited = false;
+        recalcExpiryFromSelection(true);
+      }
+    };
+
+    window.applyProductPreset = (key) => {
+      const preset = PRODUCT_PRESETS[key];
+      if (!preset) {
+        manualExpiryEdited = false;
+        recalcExpiryFromSelection(true);
+        return;
+      }
+      document.getElementById('item-name').value = preset.name;
+      document.getElementById('item-category').value = preset.defaultCategory;
+      document.getElementById('item-weight').value = preset.weight;
+      document.getElementById('item-notes').value = preset.notes;
+      manualExpiryEdited = false;
+      recalcExpiryFromSelection(true);
+    };
+
+    document.getElementById('item-expiry').addEventListener('input', () => { manualExpiryEdited = true; });
+    document.getElementById('item-category').addEventListener('change', () => {
+      manualExpiryEdited = false;
+      recalcExpiryFromSelection(true);
+    });
+    document.getElementById('item-packed').addEventListener('change', () => {
+      recalcExpiryFromSelection(false);
+    });
+
     window.openAddModal = (prefillQR = '') => {
       document.getElementById('modal-title').textContent = 'Yeni Ürün Ekle';
       document.getElementById('item-id').value = '';
+      document.getElementById('item-preset').value = '';
       document.getElementById('item-name').value = '';
       document.getElementById('item-qr').value = prefillQR;
       document.getElementById('item-category').value = 'Buzdolabı';
       document.getElementById('item-packed').value = todayStr();
-      document.getElementById('item-expiry').value = '';
-      window.applyExpiryPreset(7);
       document.getElementById('item-weight').value = '';
       document.getElementById('item-notes').value = '';
+      manualExpiryEdited = false;
+      window.setVacuumState('Vakumsuz', true);
       document.getElementById('item-modal').classList.remove('hidden');
     };
 
@@ -898,6 +1082,7 @@
       if (!item) return;
       document.getElementById('modal-title').textContent = 'Ürünü Düzenle';
       document.getElementById('item-id').value = item.id;
+      document.getElementById('item-preset').value = '';
       document.getElementById('item-name').value = item.name || '';
       document.getElementById('item-qr').value = item.qrCode || '';
       document.getElementById('item-category').value = item.category || 'Buzdolabı';
@@ -905,6 +1090,8 @@
       document.getElementById('item-expiry').value = item.expiryDate || todayStr();
       document.getElementById('item-weight').value = item.weight || '';
       document.getElementById('item-notes').value = item.notes || '';
+      manualExpiryEdited = true;
+      window.setVacuumState(item.vacuum || 'Vakumsuz', false);
       document.getElementById('item-modal').classList.remove('hidden');
     };
 
@@ -928,6 +1115,7 @@
         name: document.getElementById('item-name').value.trim(),
         qrCode: document.getElementById('item-qr').value.trim(),
         category: document.getElementById('item-category').value,
+        vacuum: document.getElementById('item-vacuum').value || 'Vakumsuz',
         packedDate: document.getElementById('item-packed').value,
         expiryDate: document.getElementById('item-expiry').value,
         weight: document.getElementById('item-weight').value.trim(),
@@ -1103,9 +1291,9 @@
     };
 
     window.exportCSV = () => {
-      const headers = ['Urun Adi', 'QR Kodu', 'Kategori', 'Paket Tarihi', 'SKT', 'Miktar', 'Notlar'];
+      const headers = ['Urun Adi', 'QR Kodu', 'Kategori', 'Vakum', 'Paket Tarihi', 'SKT', 'Miktar', 'Notlar'];
       const rows = items.map(i => [
-        i.name, i.qrCode, i.category, i.packedDate, i.expiryDate, i.weight, i.notes
+        i.name, i.qrCode, i.category, i.vacuum || 'Vakumsuz', i.packedDate, i.expiryDate, i.weight, i.notes
       ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
       const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1131,6 +1319,7 @@
             name: row.name || 'Adsız Ürün',
             qrCode: row.qrCode || '',
             category: row.category || 'Buzdolabı',
+            vacuum: row.vacuum || 'Vakumsuz',
             packedDate: row.packedDate || todayStr(),
             expiryDate: row.expiryDate || todayStr(),
             weight: row.weight || '',
