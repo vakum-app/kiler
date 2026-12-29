@@ -3,133 +3,234 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vakum Envanter</title>
+  <meta name="theme-color" content="#0f172a" />
+  <title>TazeVakum - Akıllı Mutfak ve QR Etiket Takip Sistemi</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
+      --bg: #0b1220;
+      --surface: #131c2e;
+      --surface-2: #1b2740;
+      --text: #f1f5f9;
       --muted: #94a3b8;
-      --accent: #22c55e;
+      --accent: #10b981;
+      --accent-ink: #042f2e;
       --warn: #f59e0b;
       --danger: #ef4444;
-      --border: #334155;
+      --border: #2a3a58;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #152238, var(--bg) 55%);
       color: var(--text);
       padding: 16px;
     }
-    .wrap { max-width: 920px; margin: 0 auto; }
-    .card {
-      background: var(--card);
+    .container { max-width: 1080px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.01em; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
+    .actions, .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
     }
-    h1, h2 { margin: 0 0 10px; font-size: 1.2rem; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .stat .label { color: var(--muted); font-size: 0.8rem; }
+    .stat .val { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
     input, select, button {
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       padding: 10px 12px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
     input, select {
-      background: #0f172a;
+      background: var(--bg);
       color: var(--text);
-      flex: 1 1 180px;
+      flex: 1 1 160px;
     }
     button {
       background: var(--accent);
-      color: #052e16;
-      font-weight: 600;
-      cursor: pointer;
+      color: var(--accent-ink);
+      font-weight: 700;
       border: none;
+      cursor: pointer;
     }
-    button.secondary {
-      background: #334155;
-      color: var(--text);
-    }
-    button.danger {
-      background: var(--danger);
-      color: #fff;
-    }
+    button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    button.warn { background: #78350f; color: #fef3c7; }
+    button.danger { background: #7f1d1d; color: #fee2e2; }
+    button.small { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
     }
     .item {
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .meta { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
+    .item.highlight { outline: 2px solid var(--accent); }
+    .item-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: #6ee7b7; }
+    .meta { color: var(--muted); font-size: 0.84rem; line-height: 1.45; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.76rem;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      margin-top: 6px;
-      background: #1e293b;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
-    .warn { color: var(--warn); }
-    .expired { color: var(--danger); }
-    .status { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+    .tag.warn { border-color: var(--warn); color: #fde68a; }
+    .tag.expired { border-color: var(--danger); color: #fecaca; }
+    .qr-box {
+      width: 76px;
+      height: 76px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px;
+      flex: 0 0 auto;
+    }
+    .qr-box img { width: 100%; height: 100%; display: block; }
+    .scanner-box {
+      margin-top: 12px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg);
+    }
+    video { width: 100%; max-height: 300px; border-radius: 10px; background: #000; }
+    .status { color: var(--muted); font-size: 0.88rem; margin-top: 8px; }
     .hidden { display: none; }
+
+    .print-sheet { display: none; }
     @media print {
       body { background: #fff; color: #000; padding: 0; }
-      .no-print { display: none !important; }
-      .card { border: none; padding: 0; background: #fff; }
-      .item { border: 1px solid #000; background: #fff; color: #000; break-inside: avoid; }
-      .meta, .badge { color: #000; }
+      .no-print, .topbar, .stats, #authBox, #appBox { display: none !important; }
+      .print-sheet {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .label-card {
+        border: 1px solid #000;
+        border-radius: 6px;
+        padding: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        break-inside: avoid;
+      }
+      .label-card img { width: 64px; height: 64px; }
+      .label-title { font-weight: 700; font-size: 12px; }
+      .label-sub { font-size: 10px; color: #222; margin-top: 2px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card no-print">
-      <div class="row" style="justify-content: space-between; align-items: center;">
-        <h1>Vakum Envanter</h1>
-        <div class="row">
-          <button class="secondary" onclick="window.print()">Etiket Yazdır</button>
-          <button id="logoutBtn" class="secondary hidden">Çıkış</button>
-        </div>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>TazeVakum</h1>
+        <p>Akıllı Mutfak ve QR Etiket Takip Sistemi</p>
       </div>
-      <div id="authBox" class="row" style="margin-top: 10px;">
+      <div class="actions no-print">
+        <button id="scanBtn" class="secondary hidden">QR Tara</button>
+        <button id="printBtn" class="secondary hidden">QR Etiket Yazdır</button>
+        <button id="logoutBtn" class="secondary hidden">Çıkış</button>
+      </div>
+    </div>
+
+    <div id="authCard" class="card no-print">
+      <div id="authBox" class="row">
         <input id="emailInput" type="email" placeholder="E-posta" autocomplete="email" />
         <input id="passwordInput" type="password" placeholder="Şifre" autocomplete="current-password" />
         <button id="loginBtn">Giriş Yap</button>
       </div>
       <div id="statusText" class="status">Firebase bağlantısı hazırlanıyor...</div>
+      <div id="scannerBox" class="scanner-box hidden">
+        <video id="videoEl" playsinline muted></video>
+        <div class="row" style="margin-top: 8px;">
+          <button id="stopScanBtn" class="secondary small">Kamerayı Kapat</button>
+          <span id="scanStatus" class="meta">Kamerayı kap/poşet QR etiketine doğrultun.</span>
+        </div>
+      </div>
     </div>
 
     <div id="appBox" class="hidden">
+      <div class="stats">
+        <div class="stat"><div class="label">Toplam Kayıt</div><div id="statTotal" class="val">0</div></div>
+        <div class="stat"><div class="label">Vakumlu</div><div id="statVacuum" class="val">0</div></div>
+        <div class="stat"><div class="label">3 Gün İçinde</div><div id="statSoon" class="val">0</div></div>
+        <div class="stat"><div class="label">Süresi Geçen</div><div id="statExpired" class="val">0</div></div>
+      </div>
+
       <div class="card no-print">
-        <h2>Yeni Kayıt Ekle</h2>
         <div class="row">
-          <input id="codeInput" type="text" placeholder="Kap / Poşet Kodu (örn. VK-01)" />
-          <input id="nameInput" type="text" placeholder="Ürün adı (örn. Sucuk / Bakliyat)" />
+          <input id="codeInput" type="text" placeholder="Kod (boş bırakılırsa otomatik VK-xxxx)" />
+          <input id="nameInput" type="text" placeholder="Ürün adı (örn. Sucuk, Süt, Bakliyat)" />
           <input id="qtyInput" type="text" placeholder="Miktar (örn. 500 g)" />
+          <select id="storageInput">
+            <option value="Buzdolabı">Buzdolabı</option>
+            <option value="Derin Dondurucu">Derin Dondurucu</option>
+            <option value="Kiler">Kiler</option>
+            <option value="Balkon / Kiler">Balkon / Kiler</option>
+          </select>
+          <select id="vacuumInput">
+            <option value="Vakumlu">Vakumlu</option>
+            <option value="Açık / Normal">Açık / Normal</option>
+          </select>
           <input id="dateInput" type="date" />
-          <button id="addBtn">Kaydet</button>
+          <button id="addBtn">Kaydet ve QR Üret</button>
         </div>
         <div class="row" style="margin-top: 10px;">
-          <input id="searchInput" type="text" placeholder="Kod veya ürün adı ile filtrele..." />
+          <input id="searchInput" type="text" placeholder="Kod, ürün adı veya saklama yeri ara..." />
+          <select id="filterInput" style="max-width: 220px;">
+            <option value="all">Tümü</option>
+            <option value="vacuum">Sadece Vakumlu</option>
+            <option value="soon">3 Gün İçinde Bitecek</option>
+            <option value="expired">Süresi Geçenler</option>
+          </select>
         </div>
       </div>
 
       <div class="card">
-        <h2>Aktif Stok</h2>
         <div id="listBox" class="grid"></div>
       </div>
     </div>
+
+    <div id="printSheet" class="print-sheet"></div>
   </div>
 
   <script type="module">
@@ -144,6 +245,7 @@
       getFirestore,
       collection,
       addDoc,
+      updateDoc,
       deleteDoc,
       doc,
       onSnapshot,
@@ -152,7 +254,7 @@
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyCY6nZ9Gpk0c_Womlm0K-NGvbuCMuCcSBk",
+      apiKey: "AIzaSyC6nZ9Gpk0c_Monlm0K-NGvbuCMuCcS0k",
       authDomain: "zwilling-fresh-save.firebaseapp.com",
       projectId: "zwilling-fresh-save",
       storageBucket: "zwilling-fresh-save.firebasestorage.app",
@@ -168,143 +270,277 @@
     const authBox = document.getElementById("authBox");
     const appBox = document.getElementById("appBox");
     const logoutBtn = document.getElementById("logoutBtn");
+    const scanBtn = document.getElementById("scanBtn");
+    const printBtn = document.getElementById("printBtn");
     const statusText = document.getElementById("statusText");
     const listBox = document.getElementById("listBox");
+    const printSheet = document.getElementById("printSheet");
     const searchInput = document.getElementById("searchInput");
+    const filterInput = document.getElementById("filterInput");
+    const scannerBox = document.getElementById("scannerBox");
+    const videoEl = document.getElementById("videoEl");
+    const scanStatus = document.getElementById("scanStatus");
 
-    let currentItems = [];
-    let unsubscribeSnapshot = null;
+    let items = [];
+    let unsub = null;
+    let stream = null;
+    let scanTimer = null;
+    const targetCodeFromUrl = new URLSearchParams(location.search).get("item") || "";
 
     document.getElementById("loginBtn").addEventListener("click", async () => {
       const email = document.getElementById("emailInput").value.trim();
-      const password = document.getElementById("passwordInput").value;
-      if (!email || !password) {
-        statusText.textContent = "E-posta ve şifre girin.";
-        return;
-      }
+      const pass = document.getElementById("passwordInput").value;
+      if (!email || !pass) return (statusText.textContent = "E-posta ve şifre girin.");
       try {
-        await signInWithEmailAndPassword(auth, email, password);
-      } catch (err) {
-        statusText.textContent = "Giriş hatası: " + err.message;
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        statusText.textContent = "Giriş hatası: " + e.message;
       }
     });
 
-    logoutBtn.addEventListener("click", async () => {
-      await signOut(auth);
-    });
+    logoutBtn.addEventListener("click", () => signOut(auth));
+    printBtn.addEventListener("click", () => window.print());
 
     document.getElementById("addBtn").addEventListener("click", async () => {
       const user = auth.currentUser;
       if (!user) return;
-      const code = document.getElementById("codeInput").value.trim();
       const name = document.getElementById("nameInput").value.trim();
-      const qty = document.getElementById("qtyInput").value.trim();
-      const expiresAt = document.getElementById("dateInput").value;
+      if (!name) return (statusText.textContent = "Ürün adı girin.");
 
-      if (!name) {
-        statusText.textContent = "En azından ürün adını girin.";
-        return;
-      }
+      const rawCode = document.getElementById("codeInput").value.trim().toUpperCase();
+      const code = rawCode || "VK-" + Math.floor(1000 + Math.random() * 9000);
+      const qty = document.getElementById("qtyInput").value.trim() || "-";
+      const storage = document.getElementById("storageInput").value;
+      const vacuum = document.getElementById("vacuumInput").value;
+      const expiresAt = document.getElementById("dateInput").value || "";
 
       try {
         await addDoc(collection(db, "users", user.uid, "items"), {
-          code: code || "KOD-YOK",
-          name,
-          qty: qty || "-",
-          expiresAt: expiresAt || "",
-          createdAt: Date.now()
+          code, name, qty, storage, vacuum, expiresAt,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
         });
         document.getElementById("codeInput").value = "";
         document.getElementById("nameInput").value = "";
         document.getElementById("qtyInput").value = "";
         document.getElementById("dateInput").value = "";
-        statusText.textContent = "Kayıt eklendi.";
-      } catch (err) {
-        statusText.textContent = "Kayıt hatası: " + err.message;
+        statusText.textContent = `${code} etiketi eklendi.`;
+      } catch (e) {
+        statusText.textContent = "Kayıt hatası: " + e.message;
       }
     });
 
-    searchInput.addEventListener("input", renderList);
+    searchInput.addEventListener("input", render);
+    filterInput.addEventListener("change", render);
 
-    function renderList() {
-      const q = searchInput.value.trim().toLowerCase();
+    scanBtn.addEventListener("click", startScan);
+    document.getElementById("stopScanBtn").addEventListener("click", stopScan);
+
+    async function startScan() {
+      if (!("BarcodeDetector" in window)) {
+        scanStatus.textContent = "Bu tarayıcıda dahili QR okuyucu yok; arama kutusuna kodu yazabilirsiniz.";
+        scannerBox.classList.remove("hidden");
+        return;
+      }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        videoEl.srcObject = stream;
+        await videoEl.play();
+        scannerBox.classList.remove("hidden");
+        const detector = new BarcodeDetector({ formats: ["qr_code"] });
+
+        scanTimer = setInterval(async () => {
+          if (videoEl.readyState < 2) return;
+          const codes = await detector.detect(videoEl);
+          if (codes.length > 0) {
+            const val = codes[0].rawValue || "";
+            const extracted = new URLSearchParams(val.split("?")[1] || "").get("item") || val;
+            searchInput.value = extracted.trim();
+            filterInput.value = "all";
+            render();
+            scanStatus.textContent = "Okundu: " + extracted;
+            stopScan();
+          }
+        }, 400);
+      } catch (e) {
+        scannerBox.classList.remove("hidden");
+        scanStatus.textContent = "Kamera açılamadı: " + e.message;
+      }
+    }
+
+    function stopScan() {
+      clearInterval(scanTimer);
+      scanTimer = null;
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+        stream = null;
+      }
+      scannerBox.classList.add("hidden");
+    }
+
+    function qrUrlForCode(code) {
+      const base = location.origin + location.pathname;
+      const target = `${base}?item=${encodeURIComponent(code)}`;
+      return `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(target)}`;
+    }
+
+    function render() {
+      const qText = searchInput.value.trim().toLowerCase();
+      const mode = filterInput.value;
       const today = new Date().toISOString().slice(0, 10);
-      const filtered = currentItems.filter(it =>
-        (it.code || "").toLowerCase().includes(q) ||
-        (it.name || "").toLowerCase().includes(q)
-      );
+
+      let soonCount = 0;
+      let expiredCount = 0;
+      let vacuumCount = 0;
+
+      const enriched = items.map(it => {
+        if (it.vacuum === "Vakumlu") vacuumCount++;
+        let state = "ok";
+        let dateText = it.expiresAt ? "SKT: " + it.expiresAt : "SKT yok";
+        if (it.expiresAt) {
+          if (it.expiresAt < today) {
+            state = "expired";
+            dateText = "Süresi geçti (" + it.expiresAt + ")";
+            expiredCount++;
+          } else {
+            const diff = Math.ceil((new Date(it.expiresAt) - new Date(today)) / 86400000);
+            if (diff <= 3) {
+              state = "warn";
+              dateText = `${diff} gün kaldı (${it.expiresAt})`;
+              soonCount++;
+            }
+          }
+        }
+        return { ...it, state, dateText };
+      });
+
+      document.getElementById("statTotal").textContent = items.length;
+      document.getElementById("statVacuum").textContent = vacuumCount;
+      document.getElementById("statSoon").textContent = soonCount;
+      document.getElementById("statExpired").textContent = expiredCount;
+
+      const filtered = enriched.filter(it => {
+        const matchText = !qText ||
+          (it.code || "").toLowerCase().includes(qText) ||
+          (it.name || "").toLowerCase().includes(qText) ||
+          (it.storage || "").toLowerCase().includes(qText);
+        if (!matchText) return false;
+        if (mode === "vacuum") return it.vacuum === "Vakumlu";
+        if (mode === "soon") return it.state === "warn";
+        if (mode === "expired") return it.state === "expired";
+        return true;
+      });
 
       listBox.innerHTML = "";
+      printSheet.innerHTML = "";
+
       if (filtered.length === 0) {
-        listBox.innerHTML = '<div class="meta">Kayıt bulunamadı.</div>';
+        listBox.innerHTML = '<div class="meta">Filtreye uygun kayıt yok.</div>';
         return;
       }
 
       for (const it of filtered) {
-        let dateClass = "";
-        let dateLabel = it.expiresAt || "Tarih yok";
-        if (it.expiresAt) {
-          if (it.expiresAt < today) {
-            dateClass = "expired";
-            dateLabel = "Süresi geçti: " + it.expiresAt;
-          } else {
-            const diffDays = Math.ceil((new Date(it.expiresAt) - new Date(today)) / 86400000);
-            if (diffDays <= 3) {
-              dateClass = "warn";
-              dateLabel = `${diffDays} gün kaldı (${it.expiresAt})`;
-            }
-          }
-        }
+        const qrSrc = qrUrlForCode(it.code);
+        const isTarget = targetCodeFromUrl && it.code.toLowerCase() === targetCodeFromUrl.toLowerCase();
 
-        const el = document.createElement("div");
-        el.className = "item";
-        el.innerHTML = `
-          <div><strong>${escapeHtml(it.name)}</strong></div>
-          <div class="meta">Kod: ${escapeHtml(it.code || "-")} · Miktar: ${escapeHtml(it.qty || "-")}</div>
-          <div class="badge ${dateClass}">${escapeHtml(dateLabel)}</div>
-          <div class="no-print" style="margin-top: 10px;">
-            <button class="danger" data-id="${it.id}">Sil</button>
+        const card = document.createElement("div");
+        card.className = "item" + (isTarget ? " highlight" : "");
+        card.innerHTML = `
+          <div class="item-head">
+            <div>
+              <div class="code">${esc(it.code)}</div>
+              <div style="font-weight:700;font-size:1.03rem;margin-top:2px;">${esc(it.name)}</div>
+              <div class="meta">Miktar: <strong>${esc(it.qty || "-")}</strong> · ${esc(it.storage || "-")}</div>
+            </div>
+            <div class="qr-box"><img src="${qrSrc}" alt="QR ${esc(it.code)}" /></div>
+          </div>
+          <div class="tags">
+            <span class="tag">${esc(it.vacuum || "Vakumlu")}</span>
+            <span class="tag ${it.state === "warn" ? "warn" : it.state === "expired" ? "expired" : ""}">${esc(it.dateText)}</span>
+          </div>
+          <div class="row no-print">
+            <button class="secondary small" data-act="toggle">${it.vacuum === "Vakumlu" ? "Vakumu Aç" : "Vakumla"}</button>
+            <button class="warn small" data-act="qty">Miktar Güncelle</button>
+            <button class="danger small" data-act="del">Sil</button>
           </div>
         `;
-        el.querySelector("button")?.addEventListener("click", async () => {
+
+        card.querySelector('[data-act="toggle"]').addEventListener("click", async () => {
+          const user = auth.currentUser;
+          if (!user) return;
+          const nextVacuum = it.vacuum === "Vakumlu" ? "Açık / Normal" : "Vakumlu";
+          await updateDoc(doc(db, "users", user.uid, "items", it.id), {
+            vacuum: nextVacuum,
+            updatedAt: Date.now()
+          });
+        });
+
+        card.querySelector('[data-act="qty"]').addEventListener("click", async () => {
+          const user = auth.currentUser;
+          if (!user) return;
+          const nextQty = prompt("Yeni miktar:", it.qty || "");
+          if (nextQty === null) return;
+          await updateDoc(doc(db, "users", user.uid, "items", it.id), {
+            qty: nextQty.trim() || "-",
+            updatedAt: Date.now()
+          });
+        });
+
+        card.querySelector('[data-act="del"]').addEventListener("click", async () => {
           const user = auth.currentUser;
           if (!user) return;
           await deleteDoc(doc(db, "users", user.uid, "items", it.id));
         });
-        listBox.appendChild(el);
+
+        listBox.appendChild(card);
+
+        const lbl = document.createElement("div");
+        lbl.className = "label-card";
+        lbl.innerHTML = `
+          <div>
+            <div class="label-title">${esc(it.name)} (${esc(it.code)})</div>
+            <div class="label-sub">${esc(it.qty || "-")} · ${esc(it.storage || "-")}</div>
+            <div class="label-sub">${esc(it.expiresAt || "SKT yok")}</div>
+          </div>
+          <img src="${qrSrc}" alt="QR" />
+        `;
+        printSheet.appendChild(lbl);
       }
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
 
     onAuthStateChanged(auth, (user) => {
-      if (unsubscribeSnapshot) {
-        unsubscribeSnapshot();
-        unsubscribeSnapshot = null;
-      }
+      if (unsub) { unsub(); unsub = null; }
       if (user) {
         authBox.classList.add("hidden");
         appBox.classList.remove("hidden");
         logoutBtn.classList.remove("hidden");
-        statusText.textContent = `Giriş yapıldı: ${user.email}`;
+        scanBtn.classList.remove("hidden");
+        printBtn.classList.remove("hidden");
+        statusText.textContent = `Aktif oturum: ${user.email}`;
+
+        if (targetCodeFromUrl) searchInput.value = targetCodeFromUrl;
 
         const qRef = query(collection(db, "users", user.uid, "items"), orderBy("createdAt", "desc"));
-        unsubscribeSnapshot = onSnapshot(qRef, (snap) => {
-          currentItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderList();
-        }, (err) => {
-          statusText.textContent = "Veri okuma hatası: " + err.message;
+        unsub = onSnapshot(qRef, (snap) => {
+          items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          render();
+        }, (e) => {
+          statusText.textContent = "Veri okuma hatası: " + e.message;
         });
       } else {
         authBox.classList.remove("hidden");
         appBox.classList.add("hidden");
         logoutBtn.classList.add("hidden");
-        listBox.innerHTML = "";
-        statusText.textContent = "Devam etmek için Firebase Authentication'da tanımlı e-posta ve şifreyle giriş yapın.";
+        scanBtn.classList.add("hidden");
+        printBtn.classList.add("hidden");
+        items = [];
+        statusText.textContent = "Giriş yapın.";
       }
     });
   </script>
