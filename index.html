@@ -513,16 +513,17 @@
           <label class="block text-[11px] font-bold text-brand-900 uppercase tracking-wider">Hızlı Ürün Şablonu (İsteğe Bağlı)</label>
           <select id="item-preset" onchange="applyProductPreset(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-sm font-medium outline-none focus:border-brand-600">
             <option value="">— Serbest giriş / Otomatik konum süresi —</option>
-            <option value="tavuk">Tavuk (Baz: Buzdolabı)</option>
+            <option value="kiyma">Kıyma (Baz: Buzdolabı)</option>
             <option value="kofte">Köfte (Baz: Dondurucu -18°C)</option>
+            <option value="antrikot">Çiğ Et / Antrikot</option>
+            <option value="tavuk">Tavuk (Baz: Buzdolabı)</option>
+            <option value="peynir">Peynir / Kahvaltılık</option>
+            <option value="bakliyat">Kuru Bakliyat</option>
+            <option value="eriste_tarhana">Erişte / Kuru Tarhana</option>
             <option value="kahve">Kahve (Baz: Kiler)</option>
+            <option value="kuru_meyve">Kuru Meyve / Mantar</option>
             <option value="kuru_sucuk">Kurutulmuş Sucuk</option>
             <option value="kuru_domates">Kurutulmuş Domates / Biber</option>
-            <option value="kuru_meyve">Kuru Meyve / Mantar</option>
-            <option value="eriste_tarhana">Erişte / Kuru Tarhana</option>
-            <option value="peynir">Peynir / Kahvaltılık</option>
-            <option value="antrikot">Çiğ Et / Antrikot</option>
-            <option value="bakliyat">Kuru Bakliyat</option>
             <option value="reuteri">L. reuteri Yoğurt</option>
             <option value="starter">Ekşi Maya Starter</option>
           </select>
@@ -648,6 +649,14 @@
         storageDays: { 'Buzdolabı': 2, 'Derin Dondurucu (-18°C)': 90, 'Kiler': 1, 'Kavanoz & Starter': 2 },
         vacuumFactor: 2.0,
         notes: 'Porsiyonluk köfte — çözündürünce tekrar dondurmayın'
+      },
+      kiyma: {
+        name: 'Kıyma',
+        defaultCategory: 'Buzdolabı',
+        weight: '500 g',
+        storageDays: { 'Buzdolabı': 2, 'Derin Dondurucu (-18°C)': 90, 'Kiler': 1, 'Kavanoz & Starter': 2 },
+        vacuumFactor: 2.2,
+        notes: 'Taze kıyma — buzdolabında kısa süre, uzun saklama için -18°C'
       },
       kahve: {
         name: 'Kahve',
