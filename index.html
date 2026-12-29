@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vakum Envanter</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    h1, h2 { margin: 0 0 10px; font-size: 1.2rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    input, select, button {
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    input, select {
+      background: #0f172a;
+      color: var(--text);
+      flex: 1 1 180px;
+    }
+    button {
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+    button.secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    button.danger {
+      background: var(--danger);
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #0f172a;
+    }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-top: 6px;
+      background: #1e293b;
+    }
+    .warn { color: var(--warn); }
+    .expired { color: var(--danger); }
+    .status { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+    .hidden { display: none; }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .no-print { display: none !important; }
+      .card { border: none; padding: 0; background: #fff; }
+      .item { border: 1px solid #000; background: #fff; color: #000; break-inside: avoid; }
+      .meta, .badge { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card no-print">
+      <div class="row" style="justify-content: space-between; align-items: center;">
+        <h1>Vakum Envanter</h1>
+        <div class="row">
+          <button class="secondary" onclick="window.print()">Etiket Yazdır</button>
+          <button id="logoutBtn" class="secondary hidden">Çıkış</button>
+        </div>
+      </div>
+      <div id="authBox" class="row" style="margin-top: 10px;">
+        <input id="emailInput" type="email" placeholder="E-posta" autocomplete="email" />
+        <input id="passwordInput" type="password" placeholder="Şifre" autocomplete="current-password" />
+        <button id="loginBtn">Giriş Yap</button>
+      </div>
+      <div id="statusText" class="status">Firebase bağlantısı hazırlanıyor...</div>
+    </div>
+
+    <div id="appBox" class="hidden">
+      <div class="card no-print">
+        <h2>Yeni Kayıt Ekle</h2>
+        <div class="row">
+          <input id="codeInput" type="text" placeholder="Kap / Poşet Kodu (örn. VK-01)" />
+          <input id="nameInput" type="text" placeholder="Ürün adı (örn. Sucuk / Bakliyat)" />
+          <input id="qtyInput" type="text" placeholder="Miktar (örn. 500 g)" />
+          <input id="dateInput" type="date" />
+          <button id="addBtn">Kaydet</button>
+        </div>
+        <div class="row" style="margin-top: 10px;">
+          <input id="searchInput" type="text" placeholder="Kod veya ürün adı ile filtrele..." />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Aktif Stok</h2>
+        <div id="listBox" class="grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCY6n79Gpk8c_Monlm8K-NGvhuCMuCc58k",
+      authDomain: "zwilling-fresh-save.firebaseapp.com",
+      projectId: "zwilling-fresh-save",
+      storageBucket: "zwilling-fresh-save.firebasestorage.app",
+      messagingSenderId: "256984287480",
+      appId: "1:256984287480:web:bc1ad2696dbeef07f5130d",
+      measurementId: "G-GFJ0CJL555"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const authBox = document.getElementById("authBox");
+    const appBox = document.getElementById("appBox");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const statusText = document.getElementById("statusText");
+    const listBox = document.getElementById("listBox");
+    const searchInput = document.getElementById("searchInput");
+
+    let currentItems = [];
+    let unsubscribeSnapshot = null;
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      if (!email || !password) {
+        statusText.textContent = "E-posta ve şifre girin.";
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        statusText.textContent = "Giriş hatası: " + err.message;
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    document.getElementById("addBtn").addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user) return;
+      const code = document.getElementById("codeInput").value.trim();
+      const name = document.getElementById("nameInput").value.trim();
+      const qty = document.getElementById("qtyInput").value.trim();
+      const expiresAt = document.getElementById("dateInput").value;
+
+      if (!name) {
+        statusText.textContent = "En azından ürün adını girin.";
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "users", user.uid, "items"), {
+          code: code || "KOD-YOK",
+          name,
+          qty: qty || "-",
+          expiresAt: expiresAt || "",
+          createdAt: Date.now()
+        });
+        document.getElementById("codeInput").value = "";
+        document.getElementById("nameInput").value = "";
+        document.getElementById("qtyInput").value = "";
+        document.getElementById("dateInput").value = "";
+        statusText.textContent = "Kayıt eklendi.";
+      } catch (err) {
+        statusText.textContent = "Kayıt hatası: " + err.message;
+      }
+    });
+
+    searchInput.addEventListener("input", renderList);
+
+    function renderList() {
+      const q = searchInput.value.trim().toLowerCase();
+      const today = new Date().toISOString().slice(0, 10);
+      const filtered = currentItems.filter(it =>
+        (it.code || "").toLowerCase().includes(q) ||
+        (it.name || "").toLowerCase().includes(q)
+      );
+
+      listBox.innerHTML = "";
+      if (filtered.length === 0) {
+        listBox.innerHTML = '<div class="meta">Kayıt bulunamadı.</div>';
+        return;
+      }
+
+      for (const it of filtered) {
+        let dateClass = "";
+        let dateLabel = it.expiresAt || "Tarih yok";
+        if (it.expiresAt) {
+          if (it.expiresAt < today) {
+            dateClass = "expired";
+            dateLabel = "Süresi geçti: " + it.expiresAt;
+          } else {
+            const diffDays = Math.ceil((new Date(it.expiresAt) - new Date(today)) / 86400000);
+            if (diffDays <= 3) {
+              dateClass = "warn";
+              dateLabel = `${diffDays} gün kaldı (${it.expiresAt})`;
+            }
+          }
+        }
+
+        const el = document.createElement("div");
+        el.className = "item";
+        el.innerHTML = `
+          <div><strong>${escapeHtml(it.name)}</strong></div>
+          <div class="meta">Kod: ${escapeHtml(it.code || "-")} · Miktar: ${escapeHtml(it.qty || "-")}</div>
+          <div class="badge ${dateClass}">${escapeHtml(dateLabel)}</div>
+          <div class="no-print" style="margin-top: 10px;">
+            <button class="danger" data-id="${it.id}">Sil</button>
+          </div>
+        `;
+        el.querySelector("button")?.addEventListener("click", async () => {
+          const user = auth.currentUser;
+          if (!user) return;
+          await deleteDoc(doc(db, "users", user.uid, "items", it.id));
+        });
+        listBox.appendChild(el);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      if (user) {
+        authBox.classList.add("hidden");
+        appBox.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        statusText.textContent = `Giriş yapıldı: ${user.email}`;
+
+        const qRef = query(collection(db, "users", user.uid, "items"), orderBy("createdAt", "desc"));
+        unsubscribeSnapshot = onSnapshot(qRef, (snap) => {
+          currentItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderList();
+        }, (err) => {
+          statusText.textContent = "Veri okuma hatası: " + err.message;
+        });
+      } else {
+        authBox.classList.remove("hidden");
+        appBox.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        listBox.innerHTML = "";
+        statusText.textContent = "Devam etmek için Firebase Authentication'da tanımlı e-posta ve şifreyle giriş yapın.";
+      }
+    });
+  </script>
+</body>
+</html>
