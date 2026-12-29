@@ -517,13 +517,14 @@
             <option value="kofte">Köfte (Baz: Dondurucu -18°C)</option>
             <option value="antrikot">Çiğ Et / Antrikot</option>
             <option value="tavuk">Tavuk (Baz: Buzdolabı)</option>
+            <option value="yogurt">Yoğurt (Baz: Buzdolabı)</option>
             <option value="peynir">Peynir / Kahvaltılık</option>
             <option value="bakliyat">Kuru Bakliyat</option>
-            <option value="eriste_tarhana">Erişte / Kuru Tarhana</option>
+            <option value="tarhana">Tarhana (Baz: Kiler)</option>
+            <option value="eriste">Erişte (Baz: Kiler)</option>
             <option value="kahve">Kahve (Baz: Kiler)</option>
             <option value="kuru_meyve">Kuru Meyve / Mantar</option>
             <option value="kuru_sucuk">Kurutulmuş Sucuk</option>
-            <option value="kuru_domates">Kurutulmuş Domates / Biber</option>
             <option value="reuteri">L. reuteri Yoğurt</option>
             <option value="starter">Ekşi Maya Starter</option>
           </select>
@@ -673,15 +674,7 @@
         storageDays: { 'Buzdolabı': 45, 'Derin Dondurucu (-18°C)': 180, 'Kiler': 30, 'Kavanoz & Starter': 30 },
         vacuumFactor: 3.0,
         notes: 'Kuru/serin ortamda askı veya vakumlu kap'
-      },
-      kuru_domates: {
-        name: 'Kurutulmuş Domates',
-        defaultCategory: 'Kiler',
-        weight: '250 g',
-        storageDays: { 'Buzdolabı': 90, 'Derin Dondurucu (-18°C)': 240, 'Kiler': 90, 'Kavanoz & Starter': 90 },
-        vacuumFactor: 2.7,
-        notes: 'Nemden uzak saklama'
-      },
+      },     
       kuru_meyve: {
         name: 'Kuru Meyve / Mantar',
         defaultCategory: 'Kiler',
@@ -690,13 +683,30 @@
         vacuumFactor: 2.2,
         notes: 'Karanlık ve kuru raf'
       },
-      eriste_tarhana: {
-        name: 'Erişte / Tarhana',
+      
+      tarhana: {
+        name: 'Tarhana',
+        defaultCategory: 'Kiler',
+        weight: '500 g',
+        storageDays: { 'Buzdolabı': 240, 'Derin Dondurucu (-18°C)': 365, 'Kiler': 240, 'Kavanoz & Starter': 240 },
+        vacuumFactor: 1.5,
+        notes: 'Kuru tarhana — nem ve güneşten uzak'
+      },
+      eriste: {
+        name: 'Erişte',
         defaultCategory: 'Kiler',
         weight: '500 g',
         storageDays: { 'Buzdolabı': 180, 'Derin Dondurucu (-18°C)': 365, 'Kiler': 180, 'Kavanoz & Starter': 180 },
-        vacuumFactor: 1.8,
-        notes: 'Tam kurutulmuş parti'
+        vacuumFactor: 1.6,
+        notes: 'Tam kurutulmuş ev yapımı erişte'
+      },
+      yogurt: {
+        name: 'Yoğurt',
+        defaultCategory: 'Buzdolabı',
+        weight: '66 cl',
+        storageDays: { 'Buzdolabı': 7, 'Derin Dondurucu (-18°C)': 60, 'Kiler': 1, 'Kavanoz & Starter': 7 },
+        vacuumFactor: 1.4,
+        notes: 'Cam kavanoz — buzdolabında taze tüketim'
       },
       peynir: {
         name: 'Peynir',
