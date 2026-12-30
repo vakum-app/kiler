@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head>
+<>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Kiler Takip — Akıllı Mutfak & QR Etiket Takip</title>
@@ -185,6 +185,9 @@
       }
     }
   </style>
+  <link rel="manifest" href="/kiler/manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="apple-touch-icon" href="/kiler/icon-192.png">
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
@@ -237,8 +240,8 @@
   <!-- MAIN APP SHELL -->
   <div id="app-shell" class="hidden flex-1 flex flex-col">
 
-    <!-- TOP HEADER -->
-    <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <!-- TOP ER -->
+    <er class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
       <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center shadow-sm shrink-0">
@@ -263,7 +266,7 @@
           </button>
         </div>
       </div>
-    </header>
+    </er>
 
     <!-- MAIN CONTENT AREA -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-4 pb-24 sm:pb-12">
@@ -1328,9 +1331,9 @@
     };
 
     window.exportCSV = () => {
-      const headers = ['Urun Adi', 'QR Kodu', 'Barkod', 'Kategori', 'Vakum', 'Paket Tarihi', 'SKT', 'Miktar', 'Notlar'];
+      const ers = ['Urun Adi', 'QR Kodu', 'Barkod', 'Kategori', 'Vakum', 'Paket Tarihi', 'SKT', 'Miktar', 'Notlar'];
       const rows = items.map(i => [i.name, i.qrCode, i.barcode || '', i.category, i.vacuum || 'Vakumsuz', i.packedDate, i.expiryDate, i.weight, i.notes].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
-      const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + [ers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `tazevakum-envanter-${todayStr()}.csv`; a.click();
     };
 
@@ -1358,5 +1361,13 @@
 
     initAuth();
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/kiler/sw.js')
+        .catch((err) => console.log('SW kayıt hatası:', err));
+    });
+  }
+</script>
 </body>
 </html>
