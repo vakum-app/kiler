@@ -239,7 +239,7 @@
   <!-- MAIN APP SHELL -->
   <div id="app-shell" class="hidden flex-1 flex flex-col">
 
-    <!-- TOP ER -->
+    <!-- TOP HEADER -->
     <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
       <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -491,6 +491,18 @@
             </button>
           </div>
 
+          <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-brand-900 uppercase">SKT Bildirimleri</div>
+              <div id="notif-status-text" class="text-xs text-slate-600 mt-0.5">Durum kontrol ediliyor...</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="notif-enable-btn" type="button" onclick="enableExpiryNotifications()" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition">
+                İzin Ver / Test Et
+              </button>
+            </div>
+          </div>
+
           <div class="pt-2">
             <label class="flex flex-col items-center justify-center gap-2 p-5 rounded-2xl border-2 border-dashed border-slate-300 hover:border-brand-600 hover:bg-brand-50/40 cursor-pointer transition text-center">
               <i class="fa-solid fa-cloud-arrow-up text-2xl text-slate-400"></i>
@@ -670,6 +682,7 @@
     };
 
     const PRINTED_STORAGE_KEY = 'tazevakum_printed_qr_v1';
+    const NOTIF_CHECK_KEY = 'kiler_last_expiry_notif_v1';
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -772,6 +785,105 @@
       undoTimer = setTimeout(() => { el.remove(); }, undoItem ? 5000 : 3200);
     };
 
+    function updateNotificationUI() {
+      const statusEl = document.getElementById('notif-status-text');
+      const btnEl = document.getElementById('notif-enable-btn');
+      if (!statusEl || !btnEl) return;
+
+      if (!('Notification' in window)) {
+        statusEl.textContent = 'Bu tarayıcı bildirimleri desteklemiyor.';
+        btnEl.disabled = true;
+        return;
+      }
+
+      if (Notification.permission === 'granted') {
+        statusEl.textContent = 'Aktif — ≤3 gün kalan ve süresi dolan ürünlerde günde 1 kez uyarır.';
+        btnEl.textContent = 'Test Bildirimi Gönder';
+      } else if (Notification.permission === 'denied') {
+        statusEl.textContent = 'Engellendi — Chrome Site Ayarlarından Bildirimlere izin verin.';
+        btnEl.textContent = 'İzin Kapalı';
+      } else {
+        statusEl.textContent = 'Henüz izin verilmedi.';
+        btnEl.textContent = 'İzin Ver';
+      }
+    }
+
+    async function showSystemNotification(title, body, tag = 'kiler-skt') {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const options = {
+        body,
+        icon: '/kiler/icon-192.png',
+        badge: '/kiler/icon-192.png',
+        tag,
+        renotify: true,
+        data: { url: '/kiler/' }
+      };
+
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.ready.catch(() => null);
+        if (reg?.showNotification) {
+          await reg.showNotification(title, options);
+          return;
+        }
+      }
+      new Notification(title, options);
+    }
+
+    window.enableExpiryNotifications = async () => {
+      if (!('Notification' in window)) {
+        window.showToast('Bu cihazda bildirim desteklenmiyor.', 'warning');
+        return;
+      }
+
+      const perm = Notification.permission === 'default'
+        ? await Notification.requestPermission()
+        : Notification.permission;
+
+      updateNotificationUI();
+
+      if (perm !== 'granted') {
+        window.showToast('Bildirim izni verilmedi.', 'warning');
+        return;
+      }
+
+      const critical = items.filter(i => daysUntil(i.expiryDate) <= 3);
+      if (critical.length > 0) {
+        const preview = critical.slice(0, 3).map(i => `${i.name} (${daysUntil(i.expiryDate) <= 0 ? 'doldu' : daysUntil(i.expiryDate) + 'g'})`).join(', ');
+        await showSystemNotification('Kiler Takip — SKT Özeti', `${critical.length} ürün dikkat istiyor: ${preview}`, 'kiler-skt-test');
+      } else {
+        await showSystemNotification('Kiler Takip', 'Bildirimler aktif; kritik SKT ürünü bulunmuyor.', 'kiler-skt-test');
+      }
+      window.showToast('Test bildirimi gönderildi.');
+    };
+
+    async function checkExpiryNotifications(currentItems) {
+      updateNotificationUI();
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+      const today = todayStr();
+      if (localStorage.getItem(NOTIF_CHECK_KEY) === today) return;
+
+      const expired = currentItems.filter(i => daysUntil(i.expiryDate) <= 0);
+      const soon = currentItems.filter(i => {
+        const d = daysUntil(i.expiryDate);
+        return d > 0 && d <= 3;
+      });
+
+      if (expired.length === 0 && soon.length === 0) return;
+
+      const parts = [];
+      if (expired.length) parts.push(`${expired.length} süresi dolmuş`);
+      if (soon.length) parts.push(`${soon.length} ürün ≤3 gün`);
+
+      const names = [...expired, ...soon].slice(0, 3).map(i => i.name).join(', ');
+      await showSystemNotification(
+        'Kiler Takip — SKT Uyarısı',
+        `${parts.join(', ')}: ${names}`,
+        `kiler-skt-${today}`
+      );
+      localStorage.setItem(NOTIF_CHECK_KEY, today);
+    }
+
     window.setAuthMode = (mode) => {
       authMode = mode;
       const loginBtn = document.getElementById('auth-tab-login');
@@ -815,6 +927,7 @@
     };
 
     function initAuth() {
+      updateNotificationUI();
       onAuthStateChanged(auth, (user) => {
         currentUser = user;
         const authScreen = document.getElementById('auth-screen');
@@ -826,7 +939,6 @@
           document.getElementById('user-uid-display').textContent = `Hane Kimliği: ${user.uid}`;
           subscribeToInventory(user.uid);
         } else {
-          authScreen.classList.add('hidden');
           authScreen.classList.remove('hidden');
           appShell.classList.add('hidden');
           if (unsubscribeItems) unsubscribeItems();
@@ -839,6 +951,7 @@
       unsubscribeItems = onSnapshot(itemsCol(uid), (snapshot) => {
         items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         renderInventory();
+        checkExpiryNotifications(items);
         if (!document.getElementById('view-labels').classList.contains('hidden')) window.renderTanexSheet();
       }, (error) => {
         console.error(error);
@@ -858,6 +971,7 @@
       if (view !== 'scanner' && isScanning) stopScanner();
       if (view === 'scanner' && !isScanning) startScanner();
       if (view === 'labels') renderTanexSheet();
+      if (view === 'settings') updateNotificationUI();
     };
 
     window.setExpiryFilter = (mode) => {
@@ -1330,9 +1444,9 @@
     };
 
     window.exportCSV = () => {
-      const ers = ['Urun Adi', 'QR Kodu', 'Barkod', 'Kategori', 'Vakum', 'Paket Tarihi', 'SKT', 'Miktar', 'Notlar'];
+      const headers = ['Urun Adi', 'QR Kodu', 'Barkod', 'Kategori', 'Vakum', 'Paket Tarihi', 'SKT', 'Miktar', 'Notlar'];
       const rows = items.map(i => [i.name, i.qrCode, i.barcode || '', i.category, i.vacuum || 'Vakumsuz', i.packedDate, i.expiryDate, i.weight, i.notes].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
-      const blob = new Blob(['\uFEFF' + [ers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `tazevakum-envanter-${todayStr()}.csv`; a.click();
     };
 
@@ -1361,12 +1475,12 @@
     initAuth();
   </script>
   <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/kiler/sw.js')
-        .catch((err) => console.log('SW kayıt hatası:', err));
-    });
-  }
-</script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/kiler/sw.js')
+          .catch((err) => console.log('SW kayıt hatası:', err));
+      });
+    }
+  </script>
 </body>
 </html>
