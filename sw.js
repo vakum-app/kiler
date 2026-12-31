@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kiler-v1';
+const CACHE_NAME = 'kiler-v2';
 const STATIC_ASSETS = [
   '/kiler/',
   '/kiler/index.html',
@@ -23,7 +23,6 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Ağ öncelikli: güncel sürümü çeker, bağlantı yoksa önbelleğe düşer
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
@@ -34,5 +33,50 @@ self.addEventListener('fetch', (event) => {
         return response;
       })
       .catch(() => caches.match(event.request))
+  );
+});
+
+self.addEventListener('push', (event) => {
+  let payload = {
+    title: 'Kiler Takip — SKT Uyarısı',
+    body: 'Son tüketim tarihi yaklaşan ürünleriniz var.',
+    url: '/kiler/'
+  };
+
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      payload = { ...payload, ...parsed };
+    } catch {
+      payload.body = event.data.text() || payload.body;
+    }
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: '/kiler/icon-192.png',
+      badge: '/kiler/icon-192.png',
+      data: { url: payload.url || '/kiler/' }
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = event.notification.data?.url || '/kiler/';
+
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if (client.url.includes('/kiler/') && 'focus' in client) {
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) {
+        return clients.openWindow(targetUrl);
+      }
+      return undefined;
+    })
   );
 });
