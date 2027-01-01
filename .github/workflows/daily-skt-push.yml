@@ -1,0 +1,28 @@
+name: Daily SKT Digest (11:00 TRT)
+
+on:
+  schedule:
+    - cron: '0 8 * * *' # 08:00 UTC = 11:00 TRT
+  workflow_dispatch:
+
+jobs:
+  send-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Paketleri kur
+        run: npm install --no-save firebase-admin web-push
+
+      - name: Özet push gönder
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: node scripts/send-digest.mjs
