@@ -15,7 +15,7 @@ jobs:
       - name: Node.js kur
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '20'
 
       - name: Paketleri kur
         run: npm install --no-save firebase-admin web-push
