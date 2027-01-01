@@ -38,15 +38,19 @@ function daysUntilIstanbul(expiryDate) {
   const target = new Date(`${norm}T00:00:00+03:00`);
   return Math.round((target - now) / 86400000);
 }
+
 const cols = await db.listCollections();
 console.log('Kök koleksiyonlar:', cols.map((c) => c.id));
-const usersSnap = await db.collection('users').get();
-console.log(`Tarih (TRT): ${todayStr} | Kullanıcı sayısı: ${usersSnap.size}`);
+console.log(`Tarih (TRT): ${todayStr}`);
 
-for (const userDoc of usersSnap.docs) {
-  const subsSnap = await userDoc.ref.collection('pushSubscriptions').get();
-  const itemsSnap = await userDoc.ref.collection('items').get();
+const subsSnap = await db.collectionGroup('pushSubscriptions').get();
+console.log('Toplam abonelik:', subsSnap.size);
 
+for (const subDoc of subsSnap.docs) {
+  const userRef = subDoc.ref.parent.parent; // users/{uid}
+  if (!userRef) continue;
+
+  const itemsSnap = await userRef.collection('items').get();
   const items = itemsSnap.docs.map((d) => d.data());
   const expired = items.filter((i) => daysUntilIstanbul(i.expiryDate) <= 0);
   const soon = items.filter((i) => {
@@ -55,10 +59,17 @@ for (const userDoc of usersSnap.docs) {
   });
 
   console.log(
-    `Kullanıcı ${userDoc.id}: abonelik=${subsSnap.size}, ürün=${items.length}, süresiDolmuş=${expired.length}, ≤3gün=${soon.length}`
+    `Kullanıcı ${userRef.id} | sub ${subDoc.id}: ürün=${items.length}, süresiDolmuş=${expired.length}, ≤3gün=${soon.length}`
   );
 
-  if (subsSnap.empty || (expired.length === 0 && soon.length === 0)) continue;
+  if (expired.length === 0 && soon.length === 0) continue;
+
+  const raw = subDoc.data();
+  const subscription = raw?.endpoint ? raw : raw?.subscription;
+  if (!subscription?.endpoint) {
+    console.error('Geçersiz abonelik şeması:', subDoc.id, Object.keys(raw || {}));
+    continue;
+  }
 
   const parts = [];
   if (expired.length) parts.push(`${expired.length} süresi dolmuş`);
@@ -77,32 +88,22 @@ for (const userDoc of usersSnap.docs) {
     url: '/kiler/',
   });
 
-  for (const subDoc of subsSnap.docs) {
-    const raw = subDoc.data();
-    const subscription = raw?.endpoint ? raw : raw?.subscription;
-
-    if (!subscription?.endpoint) {
-      console.error('Geçersiz abonelik şeması:', userDoc.id, subDoc.id, Object.keys(raw || {}));
-      continue;
-    }
-
-    try {
-      const res = await webpush.sendNotification(subscription, payload);
-      console.log('Push gönderildi:', userDoc.id, subDoc.id, 'status:', res?.statusCode);
-    } catch (err) {
-      console.error(
-        'Push hatası:',
-        userDoc.id,
-        subDoc.id,
-        'status:',
-        err?.statusCode,
-        'body:',
-        err?.body || err?.message
-      );
-      if (err?.statusCode === 404 || err?.statusCode === 410) {
-        await subDoc.ref.delete();
-        console.log('Süresi dolmuş abonelik silindi:', subDoc.id);
-      }
+  try {
+    const res = await webpush.sendNotification(subscription, payload);
+    console.log('Push gönderildi:', userRef.id, subDoc.id, 'status:', res?.statusCode);
+  } catch (err) {
+    console.error(
+      'Push hatası:',
+      userRef.id,
+      subDoc.id,
+      'status:',
+      err?.statusCode,
+      'body:',
+      err?.body || err?.message
+    );
+    if (err?.statusCode === 404 || err?.statusCode === 410) {
+      await subDoc.ref.delete();
+      console.log('Süresi dolmuş abonelik silindi:', subDoc.id);
     }
   }
 }
