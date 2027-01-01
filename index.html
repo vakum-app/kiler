@@ -562,6 +562,7 @@
             <option value="kofte">Köfte</option>
             <option value="kiyma">Kıyma</option>
             <option value="antrikot">Çiğ Et / Antrikot</option>
+            <option value="balik">Balık</option>
             <option value="tavuk">Tavuk</option>
             <option value="peynir">Peynir / Kahvaltılık</option>
             <option value="yogurt">Yoğurt</option>
@@ -728,7 +729,8 @@ async function registerPushSubscription() {
     const PRODUCT_PRESETS = {
       tavuk: { name: 'Tavuk', defaultCategory: 'Buzdolabı', weight: '500 g', storageDays: { 'Buzdolabı': 2, 'Derin Dondurucu (-18°C)': 90, 'Kiler': 1, 'Kavanoz & Starter': 2 }, vacuumFactor: 2.5, notes: 'Çiğ tavuk — buzdolabında kısa süre, -18°C dondurucuda uzun saklama' },
       kofte: { name: 'Köfte', defaultCategory: 'Derin Dondurucu (-18°C)', weight: '500 g', storageDays: { 'Buzdolabı': 2, 'Derin Dondurucu (-18°C)': 90, 'Kiler': 1, 'Kavanoz & Starter': 2 }, vacuumFactor: 2.0, notes: 'Porsiyonluk köfte — çözündürünce tekrar dondurmayın' },
-      kiyma: { name: 'Kıyma', defaultCategory: 'Derin Dondurucu (-18°C)', weight: '500 g', storageDays: { 'Buzdolabı': 2, 'Derin Dondurucu (-18°C)': 90, 'Kiler': 1, 'Kavanoz & Starter': 2 }, vacuumFactor: 2.2, notes: 'Kıyma — -18°C dondurucuda saklama; buzdolabında kısa tüketim' },
+      kiyma: { name: 'Kıyma', defaultCategory: 'Derin Dondurucu (-18°C)', weight: '300 g', storageDays: { 'Buzdolabı': 2, 'Derin Dondurucu (-18°C)': 90, 'Kiler': 1, 'Kavanoz & Starter': 2 }, vacuumFactor: 2.2, notes: 'Kıyma — -18°C dondurucuda saklama; buzdolabında kısa tüketim' },
+      balik: { name: 'Balık', defaultCategory: 'Derin Dondurucu (-18°C)', weight: '1000 g', storageDays: { 'Buzdolabı': 2, 'Derin Dondurucu (-18°C)': 120, 'Kiler': 1, 'Kavanoz & Starter': 1 }, vacuumFactor: 2.0, notes: 'Balık — -18°C dondurucuda saklama; buzdolabında kısa tüketim' },
       sosis: { name: 'Ev Yapımı Sosis', defaultCategory: 'Derin Dondurucu (-18°C)', weight: '500 g', storageDays: { 'Buzdolabı': 4, 'Derin Dondurucu (-18°C)': 120, 'Kiler': 1, 'Kavanoz & Starter': 4 }, vacuumFactor: 2.0, notes: 'Ev yapımı sosis — -18°C dondurucuda saklama' },
       kahve: { name: 'Kahve', defaultCategory: 'Kiler', weight: '250 g', storageDays: { 'Buzdolabı': 30, 'Derin Dondurucu (-18°C)': 180, 'Kiler': 30, 'Kavanoz & Starter': 30 }, vacuumFactor: 5.0, notes: 'Çekirdek/öğütülmüş — ışık, nem ve kokudan uzak' },
       kuru_sucuk: { name: 'Kurutulmuş Sucuk', defaultCategory: 'Kiler', weight: '400 g', storageDays: { 'Buzdolabı': 45, 'Derin Dondurucu (-18°C)': 180, 'Kiler': 30, 'Kavanoz & Starter': 30 }, vacuumFactor: 3.0, notes: 'Kuru/serin ortamda askı veya vakumlu kap' },
