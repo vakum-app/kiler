@@ -38,7 +38,8 @@ function daysUntilIstanbul(expiryDate) {
   const target = new Date(`${norm}T00:00:00+03:00`);
   return Math.round((target - now) / 86400000);
 }
-
+const cols = await db.listCollections();
+console.log('Kök koleksiyonlar:', cols.map((c) => c.id));
 const usersSnap = await db.collection('users').get();
 console.log(`Tarih (TRT): ${todayStr} | Kullanıcı sayısı: ${usersSnap.size}`);
 
