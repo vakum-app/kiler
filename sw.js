@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kiler-v2';
+const CACHE_NAME = 'kiler-v3';
 const STATIC_ASSETS = [
   '/kiler/',
   '/kiler/index.html',
@@ -37,9 +37,11 @@ self.addEventListener('fetch', (event) => {
 });
 
 self.addEventListener('push', (event) => {
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
   let payload = {
-    title: 'Kiler Takip — SKT Uyarısı',
+    title: 'Kiler Takip — 11:00 SKT Özeti',
     body: 'Son tüketim tarihi yaklaşan ürünleriniz var.',
+    tag: `kiler-daily-${today}`,
     url: '/kiler/'
   };
 
@@ -57,6 +59,8 @@ self.addEventListener('push', (event) => {
       body: payload.body,
       icon: '/kiler/icon-192.png',
       badge: '/kiler/icon-192.png',
+      tag: payload.tag || `kiler-daily-${today}`,
+      renotify: true,
       data: { url: payload.url || '/kiler/' }
     })
   );
