@@ -1,5 +1,8 @@
+import { createRequire } from 'module';
 import admin from 'firebase-admin';
-import webpush from 'web-push';
+
+const require = createRequire(import.meta.url);
+const webpush = require('web-push');
 
 const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
 admin.initializeApp({
